@@ -51,7 +51,9 @@ sync_skills() {
   mkdir -p "${dest_root}"
 
   for skill_path in "${src_dir}"/*; do
-    [ -d "${skill_path}" ] && [ -f "${skill_path}/SKILL.md" ] || continue
+    if [ ! -d "${skill_path}" ] || [ ! -f "${skill_path}/SKILL.md" ]; then
+      continue
+    fi
     local name dest
     name="$(basename "${skill_path}")"
     dest="${dest_root}/${name}"
@@ -63,7 +65,8 @@ sync_skills() {
         rm -rf "${dest}"
       else
         mkdir -p "${backup_root}"
-        local backup_path="${backup_root}/${name}.bak-$(date +%Y%m%d%H%M%S)"
+        local backup_path
+        backup_path="${backup_root}/${name}.bak-$(date +%Y%m%d%H%M%S)"
         mv "${dest}" "${backup_path}"
         echo "Warning: existing non-linked skill moved to ${backup_path}" >&2
       fi
@@ -144,7 +147,9 @@ fi
 SKILLS_SRC="${TARGET}/skills"
 RULE_SRC="${TARGET}/rules/AGENTS.md"
 MODE_LABEL="symlinked"
-[ "${USE_COPY}" = "1" ] && MODE_LABEL="copied"
+if [ "${USE_COPY}" = "1" ]; then
+  MODE_LABEL="copied"
+fi
 
 echo "  [Antigravity] Active globally at: ${TARGET}"
 
