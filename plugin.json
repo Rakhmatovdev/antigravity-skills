@@ -1,0 +1,12 @@
+{
+  "name": "fullstack-engineering",
+  "displayName": "Full-Stack, Systems, Data & Game Engineering",
+  "version": "2.0.0",
+  "description": "Global senior engineering standards and specialist workflows for Frontend & Flutter UI, Backend APIs, DevOps & OS, BI & Data Analytics, Game Development, and Desktop Apps across JS/TS, Node.js, Python, Java, Dart/Flutter, and Rust.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Build a responsive BI analytics dashboard with KPI cards, filters, and clean SQL/data pipelines",
+    "Containerize this service with a hardened multi-stage Dockerfile, Compose stack, and CI/CD pipeline",
+    "Architect a smooth 60+ FPS game or cross-platform desktop app (Tauri/Flutter) with zero UI-thread blocking"
+  ]
+}
