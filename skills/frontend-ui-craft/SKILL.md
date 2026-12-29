@@ -43,3 +43,8 @@ Every screen or component must account for all real-world states:
 
 1. Run the static analyzer / build (`npm run build` / `tsc` or `flutter analyze`).
 2. When a dev server or preview is available, verify desktop (`1280px+`) and mobile (`375px`) viewports, keyboard focus order, and console cleanliness (zero runtime errors or missing assets).
+
+## References
+
+- [design-tokens.css](references/design-tokens.css) — light/dark CSS token starter (surfaces, text, accent, semantic states, spacing, motion, focus, reduced motion).
+- [flutter_theme.dart](references/flutter_theme.dart) — Material 3 `ThemeData` with spacing/radius scales, semantic `ThemeExtension`, and tabular figures.

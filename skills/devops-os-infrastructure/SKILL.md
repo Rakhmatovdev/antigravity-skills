@@ -32,3 +32,8 @@ description: >-
 - **CI/CD Pipelines (GitHub Actions / GitLab CI):** Cache dependency directories keyed by lockfile hash; separate fast stages (`lint` + `typecheck` + `unit test`) from build/scan/deploy; require immutable artifact tags (Git SHA) and clear rollback steps.
 - **Networking & TLS:** Enforce TLS 1.2+/1.3, security headers (`HSTS`, `CSP`, `X-Content-Type-Options`), rate limiting at edge/reverse-proxy (Nginx/Caddy/Traefik), and firewall least-privilege port exposure.
 - **Observability Triad:** Emit structured JSON logs with correlation/trace IDs, RED metrics (Rate, Errors, Duration percentiles `p50/p95/p99`), and actionable alerts tied to SLOs rather than noisy raw CPU spikes.
+
+## References
+
+- [dockerfiles.md](references/dockerfiles.md) — hardened multi-stage, non-root Dockerfiles for Node.js, Python (uv), and Rust, plus `.dockerignore`.
+- [github-actions-ci.yml](references/github-actions-ci.yml) — CI jobs for Node.js, Python, Rust, Flutter, and Java with caching and concurrency control.

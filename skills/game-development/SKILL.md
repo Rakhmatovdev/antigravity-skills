@@ -31,3 +31,7 @@ description: >-
 - **Responsive Controls:** Support forgiving player mechanics where appropriate — **coyote time** (`~80–120ms` ledge grace), **input buffering** (`~100ms` pre-land jump/attack queue), crisp acceleration/deceleration curves, and remappable/multi-modal inputs (Keyboard + Mouse + Gamepad / Touch virtual joystick).
 - **Tactile Feedback:** Layer subtle hit-flashes, micro-screenshake (trauma decay with an option to disable), directional particles, easing curves, and pitch-varied (`±5%`) layered sound effects so repeated actions never sound robotic.
 - **HUD, Audio & Persistence:** Keep HUD legible against any background, separate Master/Music/SFX volume buses, handle browser audio-autoplay unlock cleanly on first user gesture, and version save data (`JSON` / binary) with corruption fallback.
+
+## References
+
+- [fixed-timestep-loop.ts](references/fixed-timestep-loop.ts) — fixed-timestep loop with interpolation, pause on hidden tab, and a generic object pool.

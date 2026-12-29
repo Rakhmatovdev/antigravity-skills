@@ -1,55 +1,81 @@
 # antigravity-skills
 
-Global Senior/Principal Engineering Standards, UI/UX Craft, and Specialist Agent Skills plugin (`fullstack-engineering`) for **Google Antigravity** (compatible with `.agents/skills` workflows).
+[![validate](https://github.com/Rakhmatovdev/antigravity-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Rakhmatovdev/antigravity-skills/actions/workflows/validate.yml)
+
+Global senior engineering standards, UI/UX craft, and specialist agent skills (`fullstack-engineering` plugin) for **Google Antigravity**. Install once and every project on the machine gets the rules and skills.
 
 ---
 
-## Included Global Rule & 7 Specialist Skills
+## What's inside
 
 | Component | Path | Purpose |
 | :--- | :--- | :--- |
-| **Global Always-On Rule** | `rules/AGENTS.md` | Enforces premium UI tokens/states, strict typing across 6 languages, security, domain best practices, and mandatory verification (`lint`/`analyze`/`test`) across all projects. |
-| **Frontend & Flutter UI** | `skills/frontend-ui-craft/SKILL.md` | Studio-grade Web (HTML, modern CSS, Tailwind, JS/TS, React, Next.js, Vue) & Flutter UI/UX, tokens, states, responsiveness, and accessibility. |
-| **Backend & API Architecture** | `skills/backend-api-architecture/SKILL.md` | Layered backend architecture, strict boundary validation, DB indexing/transactions, timeouts, and BOLA/IDOR security for Node.js, Python, Java & Rust. |
-| **Polyglot Language Idioms** | `skills/polyglot-lang-idioms/SKILL.md` | Modern production idioms and verification toolchains for **JS/TS, Node.js (v24+), Python (3.11+), Java (17/21+), Dart 3/Flutter, and Rust**. |
-| **DevOps & OS Infrastructure** | `skills/devops-os-infrastructure/SKILL.md` | Hardened multi-stage rootless Dockerfiles, Compose/Kubernetes probes, GitHub/GitLab CI/CD, Linux & Windows OS diagnostics, TLS, and observability. |
-| **BI & Data Analytics** | `skills/bi-data-analytics/SKILL.md` | Data grain & quality audits, Star/Snowflake DWH modeling, high-performance analytical SQL (PostgreSQL, ClickHouse, DuckDB, BigQuery), Polars/Pandas, and executive BI dashboards. |
-| **Game Development (2D/3D)** | `skills/game-development/SKILL.md` | Fixed-timestep physics, ECS architecture, 60–120+ FPS zero-GC optimization (Object Pooling, Spatial Grid/Quadtree), and game feel across WebGL/Canvas, Flame, Bevy, Godot & Unity. |
-| **Desktop App Engineering** | `skills/desktop-app-engineering/SKILL.md` | Native keyboard-first desktop UX, non-blocking background threads/isolates, SQLite WAL & atomic file writes, strict IPC security, and installers for Tauri, Flutter Desktop, Electron, Qt & JavaFX. |
+| **Global always-on rule** | `rules/AGENTS.md` | Premium UI tokens and states, strict typing across 6 languages, security, domain practices, and mandatory verification (`lint` / `analyze` / `test`). |
+| **Frontend & Flutter UI** | `skills/frontend-ui-craft` | Web (HTML, modern CSS, Tailwind, JS/TS, React, Next.js, Vue) and Flutter UI/UX: tokens, states, responsiveness, accessibility. |
+| **Backend & APIs** | `skills/backend-api-architecture` | Layered architecture, boundary validation, DB transactions and indexing, timeouts, BOLA/IDOR protection for Node.js, Python, Java, Rust. |
+| **Language idioms** | `skills/polyglot-lang-idioms` | Modern idioms and toolchains for JS/TS, Node.js 24+, Python 3.11+, Java 17/21+, Dart 3/Flutter, Rust. |
+| **Testing & QA** | `skills/testing-quality-assurance` | Test strategy, deterministic tests, per-language toolchains, Playwright E2E, coverage, flaky-test triage. |
+| **Security review** | `skills/security-code-review` | Threat model, OWASP-focused checklist, dependency/secret/container scanners, findings report format. |
+| **DevOps & OS** | `skills/devops-os-infrastructure` | Rootless multi-stage Docker, Compose/Kubernetes probes, CI/CD, Linux/Windows diagnostics, TLS, observability. |
+| **BI & data analytics** | `skills/bi-data-analytics` | Data grain and quality audits, dimensional modeling, analytical SQL, Polars/Pandas, executive dashboards. |
+| **Game development** | `skills/game-development` | Fixed-timestep physics, ECS, zero-GC 60–120+ FPS optimization, game feel (WebGL/Canvas, Flame, Bevy, Godot, Unity). |
+| **Desktop apps** | `skills/desktop-app-engineering` | Keyboard-first desktop UX, non-blocking threads/isolates, SQLite WAL, IPC security, installers (Tauri, Flutter, Electron, Qt, JavaFX). |
+
+### Ready-to-use templates
+
+| Template | Path |
+| :--- | :--- |
+| CSS design tokens (light/dark, `oklch`, reduced motion) | [`design-tokens.css`](skills/frontend-ui-craft/references/design-tokens.css) |
+| Flutter Material 3 theme + semantic `ThemeExtension` | [`flutter_theme.dart`](skills/frontend-ui-craft/references/flutter_theme.dart) |
+| Hardened Dockerfiles (Node.js, Python/uv, Rust) | [`dockerfiles.md`](skills/devops-os-infrastructure/references/dockerfiles.md) |
+| GitHub Actions CI (Node, Python, Rust, Flutter, Java) | [`github-actions-ci.yml`](skills/devops-os-infrastructure/references/github-actions-ci.yml) |
+| SQL data-quality audit | [`data-quality-checks.sql`](skills/bi-data-analytics/references/data-quality-checks.sql) |
+| Fixed-timestep game loop + object pool (TypeScript) | [`fixed-timestep-loop.ts`](skills/game-development/references/fixed-timestep-loop.ts) |
 
 ---
 
-## Quick Install on Any Computer (All Projects / Global)
+## Install (global, all projects)
 
-### Windows (PowerShell)
-```powershell
-git clone https://github.com/Rakhmatovdev/antigravity-skills.git "$HOME\.gemini\config\plugins\fullstack-engineering"
-```
-*(Or one-liner installer/updater)*:
+**Windows (PowerShell)**
+
 ```powershell
 irm https://raw.githubusercontent.com/Rakhmatovdev/antigravity-skills/main/install.ps1 | iex
 ```
 
-### Linux & macOS (Bash / Zsh)
-```bash
-git clone https://github.com/Rakhmatovdev/antigravity-skills.git ~/.gemini/config/plugins/fullstack-engineering
-```
-*(Or one-liner installer/updater)*:
+**Linux / macOS**
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Rakhmatovdev/antigravity-skills/main/install.sh | bash
 ```
 
----
+The installers are idempotent: re-run them to update. An existing non-git folder at the target is moved to a timestamped backup instead of being deleted.
 
-## Single-Project Install (`.agents/`)
+| Variable | Default | Purpose |
+| :--- | :--- | :--- |
+| `AGY_SKILLS_REF` | `main` | Branch or tag to install (for example `v2.1.0`). |
+| `AGY_SKILLS_TARGET` | `~/.gemini/config/plugins/fullstack-engineering` | Install directory. |
 
-To attach these rules and skills to a specific Git repository instead of globally:
+**Manual install**
+
+```bash
+git clone https://github.com/Rakhmatovdev/antigravity-skills.git ~/.gemini/config/plugins/fullstack-engineering
+```
+
+## Install into one project only
+
 ```bash
 git clone https://github.com/Rakhmatovdev/antigravity-skills.git .agents
 ```
 
-## Updating on Any Machine
+## Update
 
 ```bash
-git -C ~/.gemini/config/plugins/fullstack-engineering pull
+git -C ~/.gemini/config/plugins/fullstack-engineering pull --ff-only
 ```
+
+## Contributing
+
+1. Add or edit a skill in `skills/<kebab-case-name>/SKILL.md` (frontmatter `name` must match the folder).
+2. Put bulky examples in `skills/<name>/references/` and link them from `SKILL.md`.
+3. Run `python scripts/validate_plugin.py` before committing; CI runs the same check.
+4. Record the change in [CHANGELOG.md](CHANGELOG.md).

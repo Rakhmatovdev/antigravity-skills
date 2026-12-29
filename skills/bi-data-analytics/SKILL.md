@@ -41,3 +41,7 @@ Before computing any metric or chart, profile the source data:
   2. **Headline KPI Strip (3–5 metrics max):** Formatted value (`tabular-nums`), `%` / absolute delta vs comparison period, directional semantic badge, and trend sparkline.
   3. **Diagnostic Trends & Breakdowns:** Time-series lines, ranked horizontal bars, cohort retention heatmaps, or variance waterfalls (zero 3D charts, zero pie charts with >4 slices, bar baselines always at `0`).
   4. **Drill-Down Table & Export:** Sortable/searchable detail table with pagination and clean CSV/Excel export.
+
+## References
+
+- [data-quality-checks.sql](references/data-quality-checks.sql) — volume, PK uniqueness, null rates, distribution, join fan-out, orphans, freshness, and daily anomaly checks.

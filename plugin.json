@@ -1,12 +1,17 @@
 {
   "name": "fullstack-engineering",
   "displayName": "Full-Stack, Systems, Data & Game Engineering",
-  "version": "2.0.0",
-  "description": "Global senior engineering standards and specialist workflows for Frontend & Flutter UI, Backend APIs, DevOps & OS, BI & Data Analytics, Game Development, and Desktop Apps across JS/TS, Node.js, Python, Java, Dart/Flutter, and Rust.",
+  "version": "2.1.0",
+  "description": "Global senior engineering standards and specialist workflows for Frontend & Flutter UI, Backend APIs, Testing & QA, Security Review, DevOps & OS, BI & Data Analytics, Game Development, and Desktop Apps across JS/TS, Node.js, Python, Java, Dart/Flutter, and Rust — with ready-to-use templates.",
   "logo": "assets/logo.svg",
+  "author": {
+    "name": "Rakhmatovdev",
+    "url": "https://github.com/Rakhmatovdev"
+  },
+  "repository": "https://github.com/Rakhmatovdev/antigravity-skills",
   "suggestedPrompts": [
     "Build a responsive BI analytics dashboard with KPI cards, filters, and clean SQL/data pipelines",
-    "Containerize this service with a hardened multi-stage Dockerfile, Compose stack, and CI/CD pipeline",
-    "Architect a smooth 60+ FPS game or cross-platform desktop app (Tauri/Flutter) with zero UI-thread blocking"
+    "Containerize this service with a hardened multi-stage Dockerfile, CI pipeline, and a security review",
+    "Architect a smooth 60+ FPS game or cross-platform desktop app (Tauri/Flutter) with full test coverage"
   ]
 }
