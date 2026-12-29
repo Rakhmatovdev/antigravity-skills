@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.0 — 2026-12-29
+
+### Added
+- Multi-agent support in `install.ps1` and `install.sh` from a single Git checkout:
+  - **Google Antigravity:** `~/.gemini/config/plugins/fullstack-engineering`
+  - **OpenAI Codex CLI (and open standard tools):** links skills into `~/.agents/skills/` and syncs a managed block into `~/.codex/AGENTS.md`.
+  - **Claude Code:** links skills into `~/.claude/skills/` and syncs a managed block into `~/.claude/CLAUDE.md`.
+- Managed rule markers (`<!-- fullstack-engineering:start -->` / `end`) preserve any personal instructions written outside the block.
+- `AGY_SKILLS_AGENTS` (`all`, `antigravity`, `codex`, `claude`) and `AGY_SKILLS_COPY=1` (copy instead of symlinks/junctions) installer options.
+
 ## 2.1.0 — 2026-12-29
 
 ### Added

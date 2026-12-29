@@ -2,7 +2,7 @@
 
 [![validate](https://github.com/Rakhmatovdev/antigravity-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Rakhmatovdev/antigravity-skills/actions/workflows/validate.yml)
 
-Global senior engineering standards, UI/UX craft, and specialist agent skills (`fullstack-engineering` plugin) for **Google Antigravity**. Install once and every project on the machine gets the rules and skills.
+Global senior engineering standards, UI/UX craft, and specialist agent skills (`fullstack-engineering`) for **Google Antigravity**, **OpenAI Codex CLI**, and **Claude Code**. Install once from a single Git checkout and every project on the machine shares the same rules and skills.
 
 ---
 
@@ -34,7 +34,7 @@ Global senior engineering standards, UI/UX craft, and specialist agent skills (`
 
 ---
 
-## Install (global, all projects)
+## Install (global — Antigravity, Codex & Claude Code)
 
 **Windows (PowerShell)**
 
@@ -48,12 +48,22 @@ irm https://raw.githubusercontent.com/Rakhmatovdev/antigravity-skills/main/insta
 curl -fsSL https://raw.githubusercontent.com/Rakhmatovdev/antigravity-skills/main/install.sh | bash
 ```
 
-The installers are idempotent: re-run them to update. An existing non-git folder at the target is moved to a timestamped backup instead of being deleted.
+What gets wired up automatically from the single checkout at `~/.gemini/config/plugins/fullstack-engineering`:
+
+| Agent | Skills location | Always-on global rule |
+| :--- | :--- | :--- |
+| **Google Antigravity** | `~/.gemini/config/plugins/fullstack-engineering/skills/` | `rules/AGENTS.md` |
+| **OpenAI Codex CLI** *(+ open standard)* | `~/.agents/skills/<skill>` *(linked)* | `~/.codex/AGENTS.md` *(managed block)* |
+| **Claude Code** | `~/.claude/skills/<skill>` *(linked)* | `~/.claude/CLAUDE.md` *(managed block)* |
+
+The installers are idempotent: re-run them to update. Existing non-linked skill folders are moved to `.skill-backups/` instead of being deleted, and personal notes outside the `<!-- fullstack-engineering:start/end -->` markers in `AGENTS.md` / `CLAUDE.md` are preserved.
 
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
-| `AGY_SKILLS_REF` | `main` | Branch or tag to install (for example `v2.1.0`). |
-| `AGY_SKILLS_TARGET` | `~/.gemini/config/plugins/fullstack-engineering` | Install directory. |
+| `AGY_SKILLS_REF` | `main` | Branch or tag to install (for example `v2.2.0`). |
+| `AGY_SKILLS_TARGET` | `~/.gemini/config/plugins/fullstack-engineering` | Git checkout directory. |
+| `AGY_SKILLS_AGENTS` | `all` | Comma-separated targets: `all`, `antigravity`, `codex`, `claude`. |
+| `AGY_SKILLS_COPY` | `0` | Set to `1` to copy skill folders instead of symlinking / NTFS junctions *(useful if a desktop UI ignores linked folders)*. |
 
 **Manual install**
 
