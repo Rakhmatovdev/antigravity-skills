@@ -21,6 +21,8 @@ Apply these standards across every project and codebase unless overridden by exp
 - **Game Development:** Use fixed-timestep physics / `dt`-independent movement, object pooling (zero per-frame GC spikes in hot loops), spatial partitioning for collisions, and responsive input feedback.
 - **Desktop Development:** Offload heavy file/CPU/DB work off the main UI thread (Rust Tauri commands, Dart `Isolate`, worker threads), use SQLite WAL / atomic file writes, and lock down IPC capabilities.
 
+- **Testing & Security:** Write a failing regression test before fixing bugs and keep tests deterministic (no sleeps or shared state). Review auth/object ownership (IDOR/BOLA), injection, SSRF, XSS, and untrusted uploads before shipping; never weaken security flags to silence errors.
+
 ## 4. Mandatory Verification Before Completion
 
 Always run the project's available verification checks (typecheck, linter, build, SQL/data sanity check, or automated tests — `tsc`/`npm test`, `ruff`/`pytest`, `mvn`/`gradle test`, `flutter analyze`/`flutter test`, `cargo clippy`/`cargo test`, `docker build`/`compose config`) and fix all errors you introduced.

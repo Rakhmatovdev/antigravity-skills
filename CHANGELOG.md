@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.3.0 — 2026-12-29
+
+### Added
+- Starter reference templates for the remaining 5 skills so **all 9 skills** ship with copy-paste production assets:
+  - `backend-api-architecture/references/api-error-envelope.md` (Node.js/Zod, Python/FastAPI, Java/Spring `ProblemDetail`, Rust/Axum)
+  - `desktop-app-engineering/references/sqlite-wal-and-ipc.md` (SQLite WAL pragmas, Rust atomic write, Electron `contextBridge`, Tauri v2 capability)
+  - `security-code-review/references/secure-headers.md` (HTTP security headers, `__Host-` cookie flags, Nginx, Caddy)
+  - `testing-quality-assurance/references/playwright.config.ts` (CI-ready Playwright E2E config)
+  - `polyglot-lang-idioms/references/project-configs.md` (strict `tsconfig.json`, `pyproject.toml`, `Cargo.toml` lints, `analysis_options.yaml`)
+- Testing & Security expectations added to `rules/AGENTS.md`.
+- Validator checks for version drift (`plugin.json` vs `CHANGELOG.md`), unlinked `references/` files, frontmatter tabs, and LF line endings on `.sh` / `.py` / `.yml` / `.yaml`.
+- CI now also runs `py_compile`, `bash -n install.sh`, and a `pwsh` AST syntax check on `install.ps1`.
+- Quick slash-command reference and uninstall guide in `README.md`.
+
+### Changed
+- Updated `actions/checkout` to `v7` inside `skills/devops-os-infrastructure/references/github-actions-ci.yml`.
+- Fixed `shellcheck` warnings in `install.sh` and bumped CI workflow actions to `v7` (eliminates Node 20 deprecation warnings).
+
 ## 2.2.0 — 2026-12-29
 
 ### Added

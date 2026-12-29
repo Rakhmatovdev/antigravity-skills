@@ -36,3 +36,7 @@ Apply the language-specific engineering rules below for the active stack in the 
 - **Idiomatic Ownership & Types:** Encode invariants in the type system (enums, newtypes, `NonZero*`); prefer borrowing (`&str`, `&[T]`) in function arguments over unnecessary `.clone()` or `&String`/`&Vec<T>`.
 - **Error Handling & Async:** Use `thiserror` for library/domain errors and `anyhow` at binary boundaries with `.context("...")`; never block the `tokio` executor with CPU-heavy or synchronous `std::fs` work (`tokio::task::spawn_blocking`).
 - **Verify:** `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`.
+
+## References
+
+- [project-configs.md](references/project-configs.md) — strict starter configs for TypeScript (`tsconfig.json`), Python (`pyproject.toml`), Rust (`Cargo.toml` lints), and Dart/Flutter (`analysis_options.yaml`).

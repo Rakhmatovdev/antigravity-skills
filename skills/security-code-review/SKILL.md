@@ -44,3 +44,7 @@ Identify the assets (user data, money, credentials), entry points (HTTP routes, 
 ## 4. Report Format
 
 List findings in a table: **Severity** (Critical / High / Medium / Low), **Location** (`file:line`), **Impact**, **Exploit scenario**, **Fix**. Fix Critical and High issues directly when they are in scope. Never print discovered secrets — redact them and recommend immediate rotation.
+
+## References
+
+- [secure-headers.md](references/secure-headers.md) — HTTP security headers baseline, `__Host-` session cookie flags, and Nginx / Caddy snippets.

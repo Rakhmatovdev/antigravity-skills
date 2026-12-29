@@ -32,3 +32,7 @@ A desktop app must feel like a first-class OS citizen, not a cramped mobile page
 
 - **Least-Privilege IPC:** Validate every IPC payload crossing from WebView/UI to native backend; scope filesystem/shell capabilities strictly (in Tauri v2 use scoped capabilities/ACL; in Electron enforce `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, and a narrow `contextBridge` API).
 - **Release Readiness:** Configure app icons, version metadata, structured local rotating log files for field debugging, graceful single-instance locking (when needed), and reproducible installer builds (`.msi`/NSIS, `.dmg`, `.AppImage`/`.deb`).
+
+## References
+
+- [sqlite-wal-and-ipc.md](references/sqlite-wal-and-ipc.md) — SQLite WAL pragmas, crash-safe atomic write in Rust, secure Electron `contextBridge`, and least-privilege Tauri v2 capability JSON.

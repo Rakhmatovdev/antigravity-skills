@@ -39,3 +39,7 @@ Keep responsibilities cleanly isolated:
 
 1. Test happy-path, validation failure (`400`/`422`), unauthorized (`401`/`403`), not-found (`404`), and edge/concurrency cases.
 2. Run typecheck, linter, and automated test suite before completing the task.
+
+## References
+
+- [api-error-envelope.md](references/api-error-envelope.md) — canonical JSON error envelope and HTTP status mapping with Node.js/Zod, Python/FastAPI, Java/Spring `ProblemDetail`, and Rust/Axum examples.

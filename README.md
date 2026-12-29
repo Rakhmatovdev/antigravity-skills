@@ -21,16 +21,27 @@ Global senior engineering standards, UI/UX craft, and specialist agent skills (`
 | **Game development** | `skills/game-development` | Fixed-timestep physics, ECS, zero-GC 60–120+ FPS optimization, game feel (WebGL/Canvas, Flame, Bevy, Godot, Unity). |
 | **Desktop apps** | `skills/desktop-app-engineering` | Keyboard-first desktop UX, non-blocking threads/isolates, SQLite WAL, IPC security, installers (Tauri, Flutter, Electron, Qt, JavaFX). |
 
-### Ready-to-use templates
+### Ready-to-use templates (all 9 skills)
 
 | Template | Path |
 | :--- | :--- |
 | CSS design tokens (light/dark, `oklch`, reduced motion) | [`design-tokens.css`](skills/frontend-ui-craft/references/design-tokens.css) |
 | Flutter Material 3 theme + semantic `ThemeExtension` | [`flutter_theme.dart`](skills/frontend-ui-craft/references/flutter_theme.dart) |
+| API error envelope (Node/Zod, FastAPI, Spring, Axum) | [`api-error-envelope.md`](skills/backend-api-architecture/references/api-error-envelope.md) |
+| Strict language configs (`tsconfig`, `pyproject`, `Cargo`, `analysis_options`) | [`project-configs.md`](skills/polyglot-lang-idioms/references/project-configs.md) |
+| Playwright E2E config (CI retries, traces, desktop + mobile) | [`playwright.config.ts`](skills/testing-quality-assurance/references/playwright.config.ts) |
+| HTTP security headers, `__Host-` cookies, Nginx & Caddy | [`secure-headers.md`](skills/security-code-review/references/secure-headers.md) |
 | Hardened Dockerfiles (Node.js, Python/uv, Rust) | [`dockerfiles.md`](skills/devops-os-infrastructure/references/dockerfiles.md) |
 | GitHub Actions CI (Node, Python, Rust, Flutter, Java) | [`github-actions-ci.yml`](skills/devops-os-infrastructure/references/github-actions-ci.yml) |
 | SQL data-quality audit | [`data-quality-checks.sql`](skills/bi-data-analytics/references/data-quality-checks.sql) |
 | Fixed-timestep game loop + object pool (TypeScript) | [`fixed-timestep-loop.ts`](skills/game-development/references/fixed-timestep-loop.ts) |
+| SQLite WAL, atomic write (Rust), Electron & Tauri v2 IPC | [`sqlite-wal-and-ipc.md`](skills/desktop-app-engineering/references/sqlite-wal-and-ipc.md) |
+
+### Invoking skills
+
+Skills activate automatically when a task matches their description, and the global rule is always active. To trigger a skill manually in chat, search by skill name (not the plugin name):
+
+`/frontend-ui-craft` · `/backend-api-architecture` · `/polyglot-lang-idioms` · `/testing-quality-assurance` · `/security-code-review` · `/devops-os-infrastructure` · `/bi-data-analytics` · `/game-development` · `/desktop-app-engineering`
 
 ---
 
@@ -82,6 +93,15 @@ git clone https://github.com/Rakhmatovdev/antigravity-skills.git .agents
 ```bash
 git -C ~/.gemini/config/plugins/fullstack-engineering pull --ff-only
 ```
+
+To refresh the managed rule block in `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md` after updating `rules/AGENTS.md`, re-run the installer.
+
+## Uninstall
+
+Remove only the links and managed rule block (safe to run manually):
+
+- **Linux / macOS:** delete symlinks in `~/.agents/skills/` and `~/.claude/skills/` that point to `fullstack-engineering/skills/*`, remove the `<!-- fullstack-engineering:start/end -->` block from `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`, then remove `~/.gemini/config/plugins/fullstack-engineering`.
+- **Windows (PowerShell):** remove junctions with `[IO.Directory]::Delete($path)` (do not use `Remove-Item -Recurse` on a junction in Windows PowerShell 5.1), delete the managed block from `AGENTS.md`/`CLAUDE.md`, then remove `$HOME\.gemini\config\plugins\fullstack-engineering`.
 
 ## Contributing
 

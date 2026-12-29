@@ -1,7 +1,7 @@
 {
   "name": "fullstack-engineering",
   "displayName": "Full-Stack, Systems, Data & Game Engineering",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Global senior engineering standards and specialist workflows for Google Antigravity, OpenAI Codex CLI, and Claude Code: Frontend & Flutter UI, Backend APIs, Testing & QA, Security Review, DevOps & OS, BI & Data Analytics, Game Development, and Desktop Apps across JS/TS, Node.js, Python, Java, Dart/Flutter, and Rust — with ready-to-use templates.",
   "logo": "assets/logo.svg",
   "author": {

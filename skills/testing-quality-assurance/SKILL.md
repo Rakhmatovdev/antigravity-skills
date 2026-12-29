@@ -48,3 +48,7 @@ description: >-
 ## 6. Verification
 
 Run the relevant suite, report pass/fail/skip counts, and never mark work complete with failing or newly skipped tests.
+
+## References
+
+- [playwright.config.ts](references/playwright.config.ts) — CI-ready Playwright E2E configuration with retry traces, webServer health check, and desktop/mobile projects.
