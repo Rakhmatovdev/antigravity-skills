@@ -88,7 +88,6 @@ update_managed_rule() {
   local end_marker="<!-- fullstack-engineering:end -->"
   local tmp_file
   tmp_file="$(mktemp)"
-  trap 'rm -f "${tmp_file}"' RETURN
 
   if [ -f "${dest_file}" ] && grep -qF "${start_marker}" "${dest_file}" && grep -qF "${end_marker}" "${dest_file}"; then
     awk -v start="${start_marker}" -v end="${end_marker}" -v src="${src_file}" '
@@ -105,15 +104,17 @@ update_managed_rule() {
         next
       }
       !skip { print }
-    ' "${dest_file}" > "${tmp_file}"
+    ' "${dest_file}" > "${tmp_file}" || { rm -f "${tmp_file}"; return 1; }
   else
-    if [ -f "${dest_file}" ] && [ -s "${dest_file}" ]; then
-      cat "${dest_file}" > "${tmp_file}"
-      printf '\n\n' >> "${tmp_file}"
-    fi
-    printf '%s\n' "${start_marker}" >> "${tmp_file}"
-    cat "${src_file}" >> "${tmp_file}"
-    printf '\n%s\n' "${end_marker}" >> "${tmp_file}"
+    {
+      if [ -f "${dest_file}" ] && [ -s "${dest_file}" ]; then
+        cat "${dest_file}"
+        printf '\n\n'
+      fi
+      printf '%s\n' "${start_marker}"
+      cat "${src_file}"
+      printf '\n%s\n' "${end_marker}"
+    } > "${tmp_file}" || { rm -f "${tmp_file}"; return 1; }
   fi
 
   mv "${tmp_file}" "${dest_file}"
